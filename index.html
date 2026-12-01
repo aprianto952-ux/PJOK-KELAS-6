@@ -1,0 +1,28 @@
+# PJOK Interactive Learning Kelas VI SD
+
+## Isi paket
+- `index.html`: aplikasi pembelajaran responsif (HP, tablet, laptop).
+- `Code.gs`: backend Google Apps Script untuk menyimpan hasil ke Google Sheets dan membuat laporan Google Docs.
+
+## Menjalankan aplikasi
+1. Simpan `index.html` di komputer, lalu buka dengan Chrome/Edge/Firefox. Untuk penggunaan bersama secara online, unggah ke hosting statis seperti GitHub Pages atau hosting sekolah.
+2. Buat Google Spreadsheet baru.
+3. Buka Extensions > Apps Script.
+4. Ganti isi `Code.gs` dengan isi file `Code.gs`.
+5. Isi `SPREADSHEET_ID` dengan ID spreadsheet (bagian di antara `/d/` dan `/edit` pada URL).
+6. Simpan, lalu Deploy > New deployment > Web app.
+7. Pilih Execute as: Me. Pilih akses sesuai kebijakan sekolah (misalnya akun/domain sekolah). Hindari akses publik jika tidak diperlukan.
+8. Salin URL Web app yang berakhiran `/exec`.
+9. Buka aplikasi > Dashboard Guru > tempel URL tersebut > Simpan URL.
+10. Uji dengan mengirim satu hasil kuis. Pastikan baris baru muncul di tab `Rekap PJOK`.
+
+## Google Docs
+Tombol "Buat Laporan Google Docs" membuat dokumen laporan dari data lokal pada browser yang sedang digunakan. Untuk laporan seluruh kelas, gunakan data pada Google Sheets dan buat laporan berdasarkan data yang sudah terkumpul.
+
+## Catatan penting
+- URL Apps Script dan tautan video disimpan pada localStorage browser masing-masing perangkat.
+- Kuis terdiri dari 20 soal pilihan ganda, skor 0–100.
+- Hasil disimpan lokal pada perangkat dan dikirim ke Sheets jika koneksi Apps Script tersedia.
+- Integrasi ini adalah starter yang dapat dikembangkan. Dashboard guru belum memiliki autentikasi server; batasi izin file Google dan deployment sesuai kebijakan sekolah.
+- Jangan menyimpan kata sandi atau token rahasia di HTML/JavaScript.
+- Isi materi disusun dari referensi Ringkasan Materi PJOK Kelas 6 SD yang diunggah: permainan invasi, permainan net, senam ketangkasan/senam lantai, manfaat olahraga, rangkuman konsep.
